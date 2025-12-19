@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Use standalone output to avoid static prerendering issues
+  output: 'standalone',
+
   // Enable React strict mode for better error handling
   reactStrictMode: true,
 
@@ -19,10 +22,8 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
 
-  // Enable experimental features if needed
-  experimental: {
-    // Add experimental features here if needed
-  },
+  // Disable static prerendering entirely
+  staticPageGenerationTimeout: 0,
 
   // Configure headers for security and iframe embedding
   async headers() {

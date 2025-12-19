@@ -1,0 +1,91 @@
+{
+  "agent_name": "Architecture Designer Agent",
+  "agent_id": "6945458f78787390cded8129",
+  "agent_purpose": "analyzer",
+  "description": "Analyzes problem statements and designs optimal Lyzr agent architectures with specifications for agent count, types, knowledge bases, tools, RAI requirements, and token usage estimates",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "agent_count": "number",
+      "agent_types": [
+        "string"
+      ],
+      "knowledge_bases_needed": {
+        "needed": "boolean",
+        "description": "string"
+      },
+      "tools_required": [
+        "string"
+      ],
+      "rai_required": {
+        "needed": "boolean",
+        "level": "string"
+      },
+      "estimated_tokens_per_session": "number",
+      "reasoning": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "agent_count": 1,
+      "agent_types": [
+        "Single Unified Customer Support Agent: Handles ticket creation/update, sends customer emails, and searches the FAQ knowledge base."
+      ],
+      "knowledge_bases_needed": {
+        "needed": true,
+        "description": "Integration with an FAQ knowledge base containing frequently asked questions, troubleshooting guides, and support documentation relevant to customer inquiries."
+      },
+      "tools_required": [
+        "Email integration (e.g., Gmail or Outlook) for customer communication",
+        "Ticketing system integration (e.g., Zendesk, Freshdesk, or a custom ticket/database solution)",
+        "Knowledge Base search tool"
+      ],
+      "rai_required": {
+        "needed": true,
+        "level": "basic"
+      },
+      "estimated_tokens_per_session": 5000,
+      "reasoning": "A single agent is sufficient as the tasks (ticket handling, emailing, factual search) are tightly coupled in the customer support workflow. The primary external requirements are email and ticketing system integrations, as well as efficient FAQ knowledge base search. The use case calls for standard RAI filtering since sensitive data or complex safety scenarios are less likely in this context. Typical customer chat sessions will involve multiple exchanges and potentially longer knowledge base answers, resulting in medium token consumption."
+    },
+    "metadata": {
+      "agent_name": "Architecture Designer Agent",
+      "timestamp": "2024-06-12T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "agent_count": 1,
+      "agent_types": [
+        "Single Unified Customer Support Agent: Handles ticket creation/update, sends customer emails, and searches the FAQ knowledge base."
+      ],
+      "knowledge_bases_needed": {
+        "needed": true,
+        "description": "Integration with an FAQ knowledge base containing frequently asked questions, troubleshooting guides, and support documentation relevant to customer inquiries."
+      },
+      "tools_required": [
+        "Email integration (e.g., Gmail or Outlook) for customer communication",
+        "Ticketing system integration (e.g., Zendesk, Freshdesk, or a custom ticket/database solution)",
+        "Knowledge Base search tool"
+      ],
+      "rai_required": {
+        "needed": true,
+        "level": "basic"
+      },
+      "estimated_tokens_per_session": 5000,
+      "reasoning": "A single agent is sufficient as the tasks (ticket handling, emailing, factual search) are tightly coupled in the customer support workflow. The primary external requirements are email and ticketing system integrations, as well as efficient FAQ knowledge base search. The use case calls for standard RAI filtering since sensitive data or complex safety scenarios are less likely in this context. Typical customer chat sessions will involve multiple exchanges and potentially longer knowledge base answers, resulting in medium token consumption."
+    },
+    "metadata": {
+      "agent_name": "Architecture Designer Agent",
+      "timestamp": "2024-06-12T12:00:00Z"
+    }
+  },
+  "test_timestamp": "2025-12-19T12:32:48.147587",
+  "test_passed": true
+}

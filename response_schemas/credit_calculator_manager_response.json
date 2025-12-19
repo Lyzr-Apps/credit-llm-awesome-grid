@@ -1,0 +1,310 @@
+{
+  "agent_name": "Credit Calculator Manager",
+  "agent_id": "694545a48c35493b7de6ecf5",
+  "agent_purpose": "manager",
+  "description": "Orchestrates the credit calculator workflow by coordinating architecture design and cost estimation sub-agents, then aggregating their outputs into a unified response with implementation recommendations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "problem_statement_summary": "string",
+      "architecture_specification": {
+        "agent_count": "number",
+        "agent_types": [
+          "string"
+        ],
+        "knowledge_bases_needed": {
+          "needed": "boolean",
+          "description": "string"
+        },
+        "tools_required": [
+          "string"
+        ],
+        "rai_required": {
+          "needed": "boolean",
+          "level": "string"
+        },
+        "estimated_tokens_per_session": "number",
+        "architectural_reasoning": "string"
+      },
+      "cost_analysis": {
+        "one_time_costs": {
+          "total": "number",
+          "breakdown": [
+            {
+              "item": "string",
+              "cost": "number"
+            }
+          ]
+        },
+        "per_session_costs": {
+          "total": "number",
+          "breakdown": [
+            {
+              "item": "string",
+              "cost": "number"
+            }
+          ]
+        },
+        "monthly_projections": {
+          "low_tier": {
+            "sessions_per_month": "number",
+            "monthly_cost": "number",
+            "annual_cost": "number"
+          },
+          "medium_tier": {
+            "sessions_per_month": "number",
+            "monthly_cost": "number",
+            "annual_cost": "number"
+          },
+          "high_tier": {
+            "sessions_per_month": "number",
+            "monthly_cost": "number",
+            "annual_cost": "number"
+          }
+        }
+      },
+      "implementation_summary": {
+        "total_setup_cost": "number",
+        "estimated_monthly_range": "string",
+        "cost_optimization_tips": [
+          "string"
+        ],
+        "next_steps": [
+          "string"
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "sub_agents_consulted": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "problem_statement_summary": "Develop a customer support chatbot with integrated email and a robust knowledge base, aiming for 10,000 sessions per month (medium usage tier).",
+      "architecture_specification": {
+        "agent_count": 2,
+        "agent_types": [
+          "Manager Agent: Oversees the end-to-end customer support workflow, handles intent detection, query routing, and escalation logic.",
+          "Specialized Subagent: Dedicated to knowledge base retrieval and response generation, ensuring accurate and context-aware answers sourced from the company's documentation."
+        ],
+        "knowledge_bases_needed": {
+          "needed": true,
+          "description": "Comprehensive customer support knowledge base required, aggregating product FAQs, troubleshooting guides, policies, and relevant documentation for effective chatbot operation."
+        },
+        "tools_required": [
+          "Email Integration (Gmail/SMTP/IMAP)",
+          "Knowledge Base Connector (e.g., Google Drive, SharePoint, or custom doc ingestion)",
+          "Optional: Ticketing system API if escalations or ticket logging are needed"
+        ],
+        "rai_required": {
+          "needed": true,
+          "level": "advanced"
+        },
+        "estimated_tokens_per_session": 12000,
+        "architectural_reasoning": "A manager-subagent architecture will optimize query routing and response generation. Robust knowledge base and advanced RAI are necessary for compliance and high-quality answers. Email and (optionally) ticket integration support the communication and workflow needs. Token usage estimates consider multi-turn, context-aware dialogues and email drafts."
+      },
+      "cost_analysis": {
+        "one_time_costs": {
+          "total": 2.1,
+          "breakdown": [
+            {
+              "item": "Knowledge Base Creation (1 KB)",
+              "cost": 1.0
+            },
+            {
+              "item": "Agent Creation (2 agents)",
+              "cost": 0.1
+            },
+            {
+              "item": "RAI Advanced Setup",
+              "cost": 1.0
+            }
+          ]
+        },
+        "per_session_costs": {
+          "total": 0.4062,
+          "breakdown": [
+            {
+              "item": "Session base",
+              "cost": 0.05
+            },
+            {
+              "item": "Tools (Email, KB Connector, Ticketing API)",
+              "cost": 0.3
+            },
+            {
+              "item": "Retrieval (KB, per session)",
+              "cost": 0.01
+            },
+            {
+              "item": "Model tokens (12,000 tokens; GPT-4.1)",
+              "cost": 0.0162
+            }
+          ]
+        },
+        "monthly_projections": {
+          "low_tier": {
+            "sessions_per_month": 1000,
+            "monthly_cost": 406.2,
+            "annual_cost": 4874.1
+          },
+          "medium_tier": {
+            "sessions_per_month": 10000,
+            "monthly_cost": 4062.0,
+            "annual_cost": 48746.1
+          },
+          "high_tier": {
+            "sessions_per_month": 100000,
+            "monthly_cost": 40620.0,
+            "annual_cost": 487461.0
+          }
+        }
+      },
+      "implementation_summary": {
+        "total_setup_cost": 2.1,
+        "estimated_monthly_range": "$406.20 to $40,620.00",
+        "cost_optimization_tips": [
+          "Reduce unnecessary tool integrations to minimize per-session costs.",
+          "Activate ticketing system integration only when escalation occurs.",
+          "Optimize prompts and outputs to lower model token usage.",
+          "Consider less expensive LLMs when accuracy requirements allow.",
+          "Batch KB retrievals to reduce knowledge base connector calls."
+        ],
+        "next_steps": [
+          "Design the knowledge base structure and ingest all relevant documents.",
+          "Set up Lyzr Manager and Subagent workflows as described.",
+          "Integrate and test email and (if required) ticketing system connectors.",
+          "Implement advanced Responsible AI checks and logging.",
+          "Optimize agent prompts for efficiency and token minimization."
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Credit Calculator Manager",
+      "timestamp": "2024-06-16T17:18:24Z",
+      "sub_agents_consulted": [
+        "Architecture Designer Agent",
+        "Cost Estimator Agent"
+      ]
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "problem_statement_summary": "Develop a customer support chatbot with integrated email and a robust knowledge base, aiming for 10,000 sessions per month (medium usage tier).",
+      "architecture_specification": {
+        "agent_count": 2,
+        "agent_types": [
+          "Manager Agent: Oversees the end-to-end customer support workflow, handles intent detection, query routing, and escalation logic.",
+          "Specialized Subagent: Dedicated to knowledge base retrieval and response generation, ensuring accurate and context-aware answers sourced from the company's documentation."
+        ],
+        "knowledge_bases_needed": {
+          "needed": true,
+          "description": "Comprehensive customer support knowledge base required, aggregating product FAQs, troubleshooting guides, policies, and relevant documentation for effective chatbot operation."
+        },
+        "tools_required": [
+          "Email Integration (Gmail/SMTP/IMAP)",
+          "Knowledge Base Connector (e.g., Google Drive, SharePoint, or custom doc ingestion)",
+          "Optional: Ticketing system API if escalations or ticket logging are needed"
+        ],
+        "rai_required": {
+          "needed": true,
+          "level": "advanced"
+        },
+        "estimated_tokens_per_session": 12000,
+        "architectural_reasoning": "A manager-subagent architecture will optimize query routing and response generation. Robust knowledge base and advanced RAI are necessary for compliance and high-quality answers. Email and (optionally) ticket integration support the communication and workflow needs. Token usage estimates consider multi-turn, context-aware dialogues and email drafts."
+      },
+      "cost_analysis": {
+        "one_time_costs": {
+          "total": 2.1,
+          "breakdown": [
+            {
+              "item": "Knowledge Base Creation (1 KB)",
+              "cost": 1.0
+            },
+            {
+              "item": "Agent Creation (2 agents)",
+              "cost": 0.1
+            },
+            {
+              "item": "RAI Advanced Setup",
+              "cost": 1.0
+            }
+          ]
+        },
+        "per_session_costs": {
+          "total": 0.4062,
+          "breakdown": [
+            {
+              "item": "Session base",
+              "cost": 0.05
+            },
+            {
+              "item": "Tools (Email, KB Connector, Ticketing API)",
+              "cost": 0.3
+            },
+            {
+              "item": "Retrieval (KB, per session)",
+              "cost": 0.01
+            },
+            {
+              "item": "Model tokens (12,000 tokens; GPT-4.1)",
+              "cost": 0.0162
+            }
+          ]
+        },
+        "monthly_projections": {
+          "low_tier": {
+            "sessions_per_month": 1000,
+            "monthly_cost": 406.2,
+            "annual_cost": 4874.1
+          },
+          "medium_tier": {
+            "sessions_per_month": 10000,
+            "monthly_cost": 4062.0,
+            "annual_cost": 48746.1
+          },
+          "high_tier": {
+            "sessions_per_month": 100000,
+            "monthly_cost": 40620.0,
+            "annual_cost": 487461.0
+          }
+        }
+      },
+      "implementation_summary": {
+        "total_setup_cost": 2.1,
+        "estimated_monthly_range": "$406.20 to $40,620.00",
+        "cost_optimization_tips": [
+          "Reduce unnecessary tool integrations to minimize per-session costs.",
+          "Activate ticketing system integration only when escalation occurs.",
+          "Optimize prompts and outputs to lower model token usage.",
+          "Consider less expensive LLMs when accuracy requirements allow.",
+          "Batch KB retrievals to reduce knowledge base connector calls."
+        ],
+        "next_steps": [
+          "Design the knowledge base structure and ingest all relevant documents.",
+          "Set up Lyzr Manager and Subagent workflows as described.",
+          "Integrate and test email and (if required) ticketing system connectors.",
+          "Implement advanced Responsible AI checks and logging.",
+          "Optimize agent prompts for efficiency and token minimization."
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Credit Calculator Manager",
+      "timestamp": "2024-06-16T17:18:24Z",
+      "sub_agents_consulted": [
+        "Architecture Designer Agent",
+        "Cost Estimator Agent"
+      ]
+    }
+  },
+  "test_timestamp": "2025-12-19T12:33:43.008460",
+  "test_passed": true
+}

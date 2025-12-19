@@ -1,0 +1,81 @@
+{
+  "agent_name": "Cost Estimator Agent",
+  "agent_id": "69454599d9c1eef9bdbd3d78",
+  "test_message": "Please calculate costs for: 2 agents (Support Agent, Email Agent), 1 knowledge base with FAQ data, tools required: Gmail (for emails), estimated 500 tokens per session, usage tier: Medium (10K sessions/month)",
+  "expected_purpose": "calculator",
+  "timestamp": "2025-12-19T12:32:58.605899",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "one_time_costs": {
+        "knowledge_bases": 1,
+        "agent_creation": 2,
+        "rai_setup": 0.1,
+        "total": 1.2,
+        "breakdown": [
+          {
+            "item": "Knowledge Base Creation (1 x $1.00)",
+            "cost": 1.0
+          },
+          {
+            "item": "Agent Creation (2 x $0.05)",
+            "cost": 0.1
+          },
+          {
+            "item": "RAI Basic Setup ($0.10)",
+            "cost": 0.1
+          }
+        ]
+      },
+      "per_session_costs": {
+        "session_base": 0.05,
+        "tools": 0.1,
+        "retrieval": 0.01,
+        "model_tokens": 0.000425,
+        "total": 0.160425,
+        "breakdown": [
+          {
+            "item": "Session Base Cost",
+            "cost": 0.05
+          },
+          {
+            "item": "Tools (Gmail)",
+            "cost": 0.1
+          },
+          {
+            "item": "Retrieval from KB",
+            "cost": 0.01
+          },
+          {
+            "item": "Model Tokens (500 tokens - GPT-4.1 input assumed)",
+            "cost": 0.000425
+          }
+        ]
+      },
+      "monthly_projection": {
+        "usage_tier": "Medium",
+        "sessions_per_month": 10000,
+        "monthly_cost": 1604.25,
+        "calculation_details": "Per-session total ($0.160425) \u00d7 10,000 sessions = $1,604.25"
+      },
+      "cost_summary": {
+        "setup_cost": 1.2,
+        "monthly_cost": 1604.25,
+        "annual_cost": 19251.0,
+        "cost_per_session": 0.160425,
+        "recommendations": [
+          "Consider reducing tool use or reviewing necessity to optimize per-session costs.",
+          "Review token usage per session to ensure efficient prompt/response design.",
+          "If possible, select smaller models (e.g., Nano) for email scenarios to lower token cost further."
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Cost Estimator Agent",
+      "timestamp": "2024-06-13T23:52:16Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"one_time_costs\": {\n      \"knowledge_bases\": 1,\n      \"agent_creation\": 2,\n      \"rai_setup\": 0.10,\n      \"total\": 1.20,\n      \"breakdown\": [\n        {\"item\": \"Knowledge Base Creation (1 x $1.00)\", \"cost\": 1.00},\n        {\"item\": \"Agent Creation (2 x $0.05)\", \"cost\": 0.10},\n        {\"item\": \"RAI Basic Setup ($0.10)\", \"cost\": 0.10}\n      ]\n    },\n    \"per_session_costs\": {\n      \"session_base\": 0.05,\n      \"tools\": 0.10,\n      \"retrieval\": 0.01,\n      \"model_tokens\": 0.000425,\n      \"total\": 0.160425,\n      \"breakdown\": [\n        {\"item\": \"Session Base Cost\", \"cost\": 0.05},\n        {\"item\": \"Tools (Gmail)\", \"cost\": 0.10},\n        {\"item\": \"Retrieval from KB\", \"cost\": 0.01},\n        {\"item\": \"Model Tokens (500 tokens - GPT-4.1 input assumed)\", \"cost\": 0.000425}\n      ]\n    },\n    \"monthly_projection\": {\n      \"usage_tier\": \"Medium\",\n      \"sessions_per_month\": 10000,\n      \"monthly_cost\": 1604.25,\n      \"calculation_details\": \"Per-session total ($0.160425) \u00d7 10,000 sessions = $1,604.25\"\n    },\n    \"cost_summary\": {\n      \"setup_cost\": 1.20,\n      \"monthly_cost\": 1604.25,\n      \"annual_cost\": 19251.00,\n      \"cost_per_session\": 0.160425,\n      \"recommendations\": [\n        \"Consider reducing tool use or reviewing necessity to optimize per-session costs.\",\n        \"Review token usage per session to ensure efficient prompt/response design.\",\n        \"If possible, select smaller models (e.g., Nano) for email scenarios to lower token cost further.\"\n      ]\n    }\n  },\n  \"metadata\": {\n    \"agent_name\": \"Cost Estimator Agent\",\n    \"timestamp\": \"2024-06-13T23:52:16Z\"\n  }\n}"
+}

@@ -1,0 +1,200 @@
+{
+  "agent_name": "Cost Estimator Agent",
+  "agent_id": "69454599d9c1eef9bdbd3d78",
+  "agent_purpose": "calculator",
+  "description": "Calculates itemized and total costs based on architecture specifications using Lyzr's pricing model, including setup costs, per-session costs, and monthly projections across usage tiers",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "one_time_costs": {
+        "knowledge_bases": "number",
+        "agent_creation": "number",
+        "rai_setup": "number",
+        "total": "number",
+        "breakdown": [
+          {
+            "item": "string",
+            "cost": "number"
+          }
+        ]
+      },
+      "per_session_costs": {
+        "session_base": "number",
+        "tools": "number",
+        "retrieval": "number",
+        "model_tokens": "number",
+        "total": "number",
+        "breakdown": [
+          {
+            "item": "string",
+            "cost": "number"
+          }
+        ]
+      },
+      "monthly_projection": {
+        "usage_tier": "string",
+        "sessions_per_month": "number",
+        "monthly_cost": "number",
+        "calculation_details": "string"
+      },
+      "cost_summary": {
+        "setup_cost": "number",
+        "monthly_cost": "number",
+        "annual_cost": "number",
+        "cost_per_session": "number",
+        "recommendations": [
+          "string"
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "one_time_costs": {
+        "knowledge_bases": 1,
+        "agent_creation": 2,
+        "rai_setup": 0.1,
+        "total": 1.2,
+        "breakdown": [
+          {
+            "item": "Knowledge Base Creation (1 x $1.00)",
+            "cost": 1.0
+          },
+          {
+            "item": "Agent Creation (2 x $0.05)",
+            "cost": 0.1
+          },
+          {
+            "item": "RAI Basic Setup ($0.10)",
+            "cost": 0.1
+          }
+        ]
+      },
+      "per_session_costs": {
+        "session_base": 0.05,
+        "tools": 0.1,
+        "retrieval": 0.01,
+        "model_tokens": 0.000425,
+        "total": 0.160425,
+        "breakdown": [
+          {
+            "item": "Session Base Cost",
+            "cost": 0.05
+          },
+          {
+            "item": "Tools (Gmail)",
+            "cost": 0.1
+          },
+          {
+            "item": "Retrieval from KB",
+            "cost": 0.01
+          },
+          {
+            "item": "Model Tokens (500 tokens - GPT-4.1 input assumed)",
+            "cost": 0.000425
+          }
+        ]
+      },
+      "monthly_projection": {
+        "usage_tier": "Medium",
+        "sessions_per_month": 10000,
+        "monthly_cost": 1604.25,
+        "calculation_details": "Per-session total ($0.160425) \u00d7 10,000 sessions = $1,604.25"
+      },
+      "cost_summary": {
+        "setup_cost": 1.2,
+        "monthly_cost": 1604.25,
+        "annual_cost": 19251.0,
+        "cost_per_session": 0.160425,
+        "recommendations": [
+          "Consider reducing tool use or reviewing necessity to optimize per-session costs.",
+          "Review token usage per session to ensure efficient prompt/response design.",
+          "If possible, select smaller models (e.g., Nano) for email scenarios to lower token cost further."
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Cost Estimator Agent",
+      "timestamp": "2024-06-13T23:52:16Z"
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "one_time_costs": {
+        "knowledge_bases": 1,
+        "agent_creation": 2,
+        "rai_setup": 0.1,
+        "total": 1.2,
+        "breakdown": [
+          {
+            "item": "Knowledge Base Creation (1 x $1.00)",
+            "cost": 1.0
+          },
+          {
+            "item": "Agent Creation (2 x $0.05)",
+            "cost": 0.1
+          },
+          {
+            "item": "RAI Basic Setup ($0.10)",
+            "cost": 0.1
+          }
+        ]
+      },
+      "per_session_costs": {
+        "session_base": 0.05,
+        "tools": 0.1,
+        "retrieval": 0.01,
+        "model_tokens": 0.000425,
+        "total": 0.160425,
+        "breakdown": [
+          {
+            "item": "Session Base Cost",
+            "cost": 0.05
+          },
+          {
+            "item": "Tools (Gmail)",
+            "cost": 0.1
+          },
+          {
+            "item": "Retrieval from KB",
+            "cost": 0.01
+          },
+          {
+            "item": "Model Tokens (500 tokens - GPT-4.1 input assumed)",
+            "cost": 0.000425
+          }
+        ]
+      },
+      "monthly_projection": {
+        "usage_tier": "Medium",
+        "sessions_per_month": 10000,
+        "monthly_cost": 1604.25,
+        "calculation_details": "Per-session total ($0.160425) \u00d7 10,000 sessions = $1,604.25"
+      },
+      "cost_summary": {
+        "setup_cost": 1.2,
+        "monthly_cost": 1604.25,
+        "annual_cost": 19251.0,
+        "cost_per_session": 0.160425,
+        "recommendations": [
+          "Consider reducing tool use or reviewing necessity to optimize per-session costs.",
+          "Review token usage per session to ensure efficient prompt/response design.",
+          "If possible, select smaller models (e.g., Nano) for email scenarios to lower token cost further."
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Cost Estimator Agent",
+      "timestamp": "2024-06-13T23:52:16Z"
+    }
+  },
+  "test_timestamp": "2025-12-19T12:32:58.607302",
+  "test_passed": true
+}
